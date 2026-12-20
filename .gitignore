@@ -1,0 +1,25 @@
+# Build output
+**/bin/
+**/obj/
+publish/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# SQLite and local runtime data
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets and environment files
+.env
+.env.*
+*.key
+*.pfx
+
+# Operating system files
+.DS_Store
+Thumbs.db
