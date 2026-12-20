@@ -18,6 +18,7 @@
                     </Border>
                     <TextBlock Text="U-Platform Academy" FontSize="18" FontWeight="SemiBold" Foreground="#0F172A" />
                     <TextBlock Text="Навчання безпілотних платформ" FontSize="12" Foreground="#64748B" />
+                    <TextBlock Text="Навчальна академія" FontSize="11" Foreground="#94A3B8" />
                 </StackPanel>
 
                 <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding NavItems}">
@@ -101,10 +102,22 @@
                                 </StackPanel>
                             </Border>
                             <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
-                                <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel Spacing="5"><TextBlock Text="Тем курсу" Foreground="#64748B" FontSize="12" /><TextBlock Text="{Binding TotalCategories, StringFormat={}{0} тем курсу}" FontSize="18" FontWeight="SemiBold" /></StackPanel></Border>
-                                <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel Spacing="5"><TextBlock Text="Уроки пройдено" Foreground="#64748B" FontSize="12" /><TextBlock Text="{Binding CompletedLessons}" FontSize="24" FontWeight="Bold" Foreground="#059669" /></StackPanel></Border>
-                                <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel Spacing="5"><TextBlock Text="Прогрес" Foreground="#64748B" FontSize="12" /><TextBlock Text="{Binding CompletionPercent, StringFormat={}{0}%}" FontSize="24" FontWeight="Bold" Foreground="#7C3AED" /></StackPanel></Border>
-                                <Border Grid.Column="3" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel Spacing="5"><TextBlock Text="Середній тест" Foreground="#64748B" FontSize="12" /><TextBlock Text="{Binding AverageQuizPercent, StringFormat={}{0}%}" FontSize="24" FontWeight="Bold" Foreground="#EA580C" /></StackPanel></Border>
+                                <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel Spacing="5">
+                                    <TextBlock Text="Тем курсу" Foreground="#64748B" FontSize="12" />
+                                    <TextBlock Text="{Binding TotalCategories, StringFormat={}{0} тем курсу}" FontSize="18" FontWeight="SemiBold" />
+                                </StackPanel></Border>
+                                <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel Spacing="5">
+                                    <TextBlock Text="Уроки пройдено" Foreground="#64748B" FontSize="12" />
+                                    <TextBlock Text="{Binding CompletedLessons}" FontSize="24" FontWeight="Bold" Foreground="#059669" />
+                                </StackPanel></Border>
+                                <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel Spacing="5">
+                                    <TextBlock Text="Прогрес" Foreground="#64748B" FontSize="12" />
+                                    <TextBlock Text="{Binding CompletionPercent, StringFormat={}{0}%}" FontSize="24" FontWeight="Bold" Foreground="#7C3AED" />
+                                </StackPanel></Border>
+                                <Border Grid.Column="3" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel Spacing="5">
+                                    <TextBlock Text="Середній тест" Foreground="#64748B" FontSize="12" />
+                                    <TextBlock Text="{Binding AverageQuizPercent, StringFormat={}{0}%}" FontSize="24" FontWeight="Bold" Foreground="#EA580C" />
+                                </StackPanel></Border>
                             </Grid>
                             <ProgressBar Minimum="0" Maximum="100" Value="{Binding CompletionPercent}" Foreground="#2563EB" />
                             <StackPanel Orientation="Horizontal" Spacing="10">
@@ -266,24 +279,22 @@
                                         <TextBlock Text="{Binding SelectedQuiz.Title}" FontSize="24" FontWeight="Bold" Foreground="#0F172A" TextWrapping="Wrap" />
                                         <TextBlock Text="{Binding SelectedQuiz.Description}" FontSize="14" Foreground="#64748B" TextWrapping="Wrap" />
                                     </StackPanel>
-                                    <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,18,0,18" VerticalAlignment="Top">
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,18">
                                         <Border Grid.Column="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16">
-                                            <StackPanel Spacing="4">
+                                            <StackPanel>
                                                 <TextBlock Text="Кількість питань" FontSize="12" Foreground="#64748B" />
                                                 <TextBlock Text="{Binding SelectedQuiz.Questions.Count}" FontSize="26" FontWeight="Bold" Foreground="#2563EB" />
                                             </StackPanel>
                                         </Border>
                                         <Border Grid.Column="1" Background="#FFF7ED" BorderBrush="#FED7AA" BorderThickness="1" CornerRadius="12" Padding="16">
-                                            <StackPanel Spacing="4">
+                                            <StackPanel>
                                                 <TextBlock Text="Поріг складання" FontSize="12" Foreground="#9A3412" />
                                                 <TextBlock Text="70%" FontSize="26" FontWeight="Bold" Foreground="#EA580C" />
                                             </StackPanel>
                                         </Border>
                                     </Grid>
                                     <Button Grid.Row="2" Content="Розпочати тест →" Command="{Binding StartSelectedQuiz}"
-                                            HorizontalAlignment="Stretch" Height="48"
-                                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                                            Background="#2563EB" Foreground="#FFFFFF" FontSize="15" FontWeight="SemiBold" CornerRadius="10" />
+                                            HorizontalAlignment="Stretch" Height="48" Background="#2563EB" Foreground="#FFFFFF" CornerRadius="10" />
                                 </Grid>
                             </Border>
                         </Grid>
@@ -293,7 +304,7 @@
                             <Border Grid.Row="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="14" Margin="0,0,0,14">
                                 <Grid ColumnDefinitions="Auto,* ,Auto" ColumnSpacing="12">
                                     <Button Grid.Column="0" Content="← Всі тести" Command="{Binding BackToQuizCatalog}"
-                                            Padding="12,8" CornerRadius="8" Background="#FFFFFF" Foreground="#334155" />
+                                            Padding="12,8" CornerRadius="8" />
                                     <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding SelectedQuiz.Title}" FontWeight="SemiBold" Foreground="#0F172A" TextTrimming="CharacterEllipsis" />
                                         <ProgressBar Minimum="0" Maximum="{Binding SelectedQuiz.Questions.Count}" Value="{Binding AnsweredQuizCount}" Foreground="#EA580C" Height="6" />
@@ -344,6 +355,48 @@
                             </ScrollViewer>
                         </Grid>
                     </Grid>
+
+                    <ScrollViewer IsVisible="{Binding IsAssistantSection}">
+                        <StackPanel Spacing="14">
+                            <TextBlock Text="AI-асистент" FontSize="28" FontWeight="Bold" Foreground="#0F172A" />
+                            <TextBlock Text="Поставте запитання за навчальними матеріалами курсу." Foreground="#64748B" TextWrapping="Wrap" />
+                            <Grid ColumnDefinitions="*,*,Auto,Auto" ColumnSpacing="8">
+                                <TextBox Grid.Column="0" PlaceholderText="Gemini API Key (лише сесія)" PasswordChar="•" Text="{Binding GeminiApiKeyInput}" />
+                                <TextBox Grid.Column="1" PlaceholderText="Назва моделі" Text="{Binding GeminiModelInput}" />
+                                <Button Grid.Column="2" Content="Перевірити" Command="{Binding TestGeminiConnectionAsync}" />
+                                <Button Grid.Column="3" Content="Видалити ключ" Command="{Binding ClearGeminiKey}" />
+                            </Grid>
+                            <TextBox PlaceholderText="Напишіть запитання..." Text="{Binding AiPrompt}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" />
+                            <Button Content="Запитати AI" Command="{Binding AskGeminiAsync}" HorizontalAlignment="Left" Background="#2563EB" Foreground="#FFFFFF" Padding="16,10" CornerRadius="8" />
+                            <Border Background="#FFFFFF" BorderBrush="#DBEAFE" BorderThickness="1" CornerRadius="14" Padding="18"><TextBlock Text="{Binding AiReply}" TextWrapping="Wrap" FontSize="15" /></Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer IsVisible="{Binding IsProfileSection}">
+                        <StackPanel Spacing="16">
+                            <TextBlock Text="Мій кабінет" FontSize="28" FontWeight="Bold" Foreground="#0F172A" />
+                            <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="16" Padding="22"><Grid ColumnDefinitions="72,*" ColumnSpacing="18"><Border Grid.Column="0" Width="72" Height="72" CornerRadius="36" Background="#DBEAFE"><TextBlock Text="У" FontSize="26" FontWeight="Bold" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border><StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center"><TextBlock Text="{Binding ProfileName}" FontSize="22" FontWeight="Bold" /><TextBlock Text="{Binding ProfileRole}" Foreground="#2563EB" FontWeight="SemiBold" /><TextBlock Text="{Binding ProfileEmail}" Foreground="#64748B" /><TextBlock Text="{Binding ProfileCreatedAt, StringFormat=Дата реєстрації: {0}}" Foreground="#94A3B8" FontSize="12" /></StackPanel></Grid></Border>
+                            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+                                <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="16"><StackPanel><TextBlock Text="Розділи курсу" Foreground="#64748B" /><TextBlock Text="{Binding TotalCategories}" FontSize="26" FontWeight="Bold" Foreground="#2563EB" /></StackPanel></Border>
+                                <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="16"><StackPanel><TextBlock Text="Завершено уроків" Foreground="#64748B" /><TextBlock Text="{Binding CompletedLessons}" FontSize="26" FontWeight="Bold" Foreground="#059669" /><TextBlock Text="{Binding TotalLessons, StringFormat=із {0}}" FontSize="12" Foreground="#94A3B8" /></StackPanel></Border>
+                                <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="16"><StackPanel><TextBlock Text="Спроби тестів" Foreground="#64748B" /><TextBlock Text="{Binding CompletedQuizzes}" FontSize="26" FontWeight="Bold" Foreground="#7C3AED" /></StackPanel></Border>
+                                <Border Grid.Column="3" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="16"><StackPanel><TextBlock Text="Середній результат" Foreground="#64748B" /><TextBlock Text="{Binding AverageQuizPercent, StringFormat={}{0}%}" FontSize="26" FontWeight="Bold" Foreground="#EA580C" /></StackPanel></Border>
+                            </Grid>
+                            <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="18"><Grid ColumnDefinitions="*,Auto" ColumnSpacing="16"><StackPanel Grid.Column="0" Spacing="9"><TextBlock Text="Прогрес навчання" FontWeight="SemiBold" /><ProgressBar Minimum="0" Maximum="100" Value="{Binding CompletionPercent}" Foreground="#2563EB" /><TextBlock Text="{Binding LastActivity, StringFormat=Остання активність: {0}}" Foreground="#64748B" /></StackPanel><TextBlock Grid.Column="1" Text="{Binding CompletionPercent, StringFormat={}{0}%}" FontSize="30" FontWeight="Bold" Foreground="#2563EB" VerticalAlignment="Center" /></Grid></Border>
+                            <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="18"><StackPanel Spacing="10"><TextBlock Text="Історія тестування" FontSize="17" FontWeight="SemiBold" /><TextBlock Text="Спроб поки немає." IsVisible="{Binding !HasQuizAttempts}" Foreground="#64748B" /><ItemsControl ItemsSource="{Binding QuizAttempts}" IsVisible="{Binding HasQuizAttempts}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="m:QuizAttempt"><Border Margin="0,0,0,8" Padding="12" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10"><Grid ColumnDefinitions="*,Auto"><StackPanel Grid.Column="0"><TextBlock Text="{Binding Quiz.Title}" FontWeight="SemiBold" /><TextBlock Text="{Binding CompletedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}" FontSize="12" Foreground="#94A3B8" /></StackPanel><TextBlock Grid.Column="1" Text="{Binding Score}" FontSize="20" FontWeight="Bold" Foreground="#2563EB" /></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer IsVisible="{Binding IsAdminSection}">
+                        <StackPanel Spacing="16">
+                            <TextBlock Text="Керування матеріалами" FontSize="28" FontWeight="Bold" Foreground="#0F172A" />
+                            <Grid ColumnDefinitions="320,*" ColumnSpacing="16">
+                                <Border Grid.Column="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="14"><StackPanel Spacing="10"><TextBlock Text="Розділи курсу" FontSize="17" FontWeight="SemiBold" /><TextBox PlaceholderText="Назва нового розділу" Text="{Binding NewCategoryName}" /><TextBox PlaceholderText="Опис розділу" Text="{Binding NewCategoryDescription}" AcceptsReturn="True" MinHeight="65" TextWrapping="Wrap" /><Button Content="Додати розділ" Command="{Binding CreateCategoryAsync}" Background="#2563EB" Foreground="#FFFFFF" HorizontalAlignment="Stretch" /><ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" HorizontalAlignment="Stretch"><ComboBox.ItemTemplate><DataTemplate x:DataType="m:Category"><TextBlock Text="{Binding Name}" TextWrapping="Wrap" /></DataTemplate></ComboBox.ItemTemplate></ComboBox><TextBox PlaceholderText="Назва розділу" Text="{Binding EditCategoryName}" /><TextBox PlaceholderText="Опис розділу" Text="{Binding EditCategoryDescription}" AcceptsReturn="True" MinHeight="65" TextWrapping="Wrap" /><Button Content="Оновити розділ" Command="{Binding UpdateCategoryAsync}" HorizontalAlignment="Stretch" /><Button Content="Видалити розділ" Command="{Binding DeleteCategoryAsync}" Foreground="#B91C1C" HorizontalAlignment="Stretch" /></StackPanel></Border>
+                                <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="16"><StackPanel Spacing="10"><TextBlock Text="Уроки обраного розділу" FontSize="17" FontWeight="SemiBold" /><ComboBox ItemsSource="{Binding Lessons}" SelectedItem="{Binding SelectedLesson}" HorizontalAlignment="Stretch"><ComboBox.ItemTemplate><DataTemplate x:DataType="m:Lesson"><TextBlock Text="{Binding Title}" TextWrapping="Wrap" /></DataTemplate></ComboBox.ItemTemplate></ComboBox><TextBox PlaceholderText="Назва уроку" Text="{Binding EditLessonTitle}" /><TextBox PlaceholderText="Короткий опис" Text="{Binding EditLessonDescription}" /><TextBox PlaceholderText="Повний текст уроку" Text="{Binding EditLessonContent}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="220" /><Grid ColumnDefinitions="*,*,*" ColumnSpacing="8"><Button Grid.Column="0" Content="Додати урок" Command="{Binding CreateLessonInAdminAsync}" Background="#2563EB" Foreground="#FFFFFF" /><Button Grid.Column="1" Content="Оновити урок" Command="{Binding UpdateLessonInAdminAsync}" /><Button Grid.Column="2" Content="Видалити урок" Command="{Binding DeleteLessonInAdminAsync}" Foreground="#B91C1C" /></Grid></StackPanel></Border>
+                            </Grid>
+                            <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="16"><StackPanel Spacing="10"><TextBlock Text="Імпорт / експорт JSON" FontSize="17" FontWeight="SemiBold" /><TextBlock Text="JSON-файл містить розділи, уроки, тестові питання й варіанти відповідей." Foreground="#64748B" TextWrapping="Wrap" /><Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8"><TextBox Grid.Column="0" PlaceholderText="Шлях до JSON-файлу" Text="{Binding ContentJsonPath}" /><Button Grid.Column="1" Content="Експортувати JSON" Command="{Binding ExportContentAsync}" /><Button Grid.Column="2" Content="Імпортувати JSON" Command="{Binding ImportContentAsync}" Background="#2563EB" Foreground="#FFFFFF" /></Grid><TextBlock Text="{Binding ContentImportExportStatus}" Foreground="#475569" TextWrapping="Wrap" /></StackPanel></Border>
+                        </StackPanel>
+                    </ScrollViewer>
                 </Panel>
             </Border>
 
