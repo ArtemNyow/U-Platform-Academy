@@ -16,8 +16,6 @@ public sealed record GeminiCallResult(bool Success, string ReplyText);
 
 public sealed class GeminiAssistantService
 {
-    private const string DefaultModelName = "gemini-2.5-flash-lite";
-
     private readonly AppDbContext _db;
     private readonly GeminiSettingsService _settings;
 
@@ -143,9 +141,7 @@ public sealed class GeminiAssistantService
         if (!GeminiSettingsService.IsValidKeyFormat(apiKey))
             return new GeminiCallResult(false, "Некоректний формат API-ключа. Введіть повний ключ без пробілів.");
 
-        var model = string.IsNullOrWhiteSpace(_settings.ModelName)
-            ? DefaultModelName
-            : _settings.ModelName.Trim();
+        const string model = "gemini-3.5-flash";
 
         try
         {

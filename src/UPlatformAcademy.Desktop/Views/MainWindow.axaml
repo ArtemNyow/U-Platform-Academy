@@ -360,11 +360,10 @@
                         <StackPanel Spacing="14">
                             <TextBlock Text="AI-асистент" FontSize="28" FontWeight="Bold" Foreground="#0F172A" />
                             <TextBlock Text="Поставте запитання за навчальними матеріалами курсу." Foreground="#64748B" TextWrapping="Wrap" />
-                            <Grid ColumnDefinitions="*,*,Auto,Auto" ColumnSpacing="8">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                                 <TextBox Grid.Column="0" PlaceholderText="Gemini API Key (лише сесія)" PasswordChar="•" Text="{Binding GeminiApiKeyInput}" />
-                                <TextBox Grid.Column="1" PlaceholderText="Назва моделі" Text="{Binding GeminiModelInput}" />
-                                <Button Grid.Column="2" Content="Перевірити" Command="{Binding TestGeminiConnectionAsync}" />
-                                <Button Grid.Column="3" Content="Видалити ключ" Command="{Binding ClearGeminiKey}" />
+                                <Button Grid.Column="1" Content="Перевірити" Command="{Binding TestGeminiConnectionAsync}" />
+                                <Button Grid.Column="2" Content="Видалити ключ" Command="{Binding ClearGeminiKey}" />
                             </Grid>
                             <TextBox PlaceholderText="Напишіть запитання..." Text="{Binding AiPrompt}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" />
                             <Button Content="Запитати AI" Command="{Binding AskGeminiAsync}" HorizontalAlignment="Left" Background="#2563EB" Foreground="#FFFFFF" Padding="16,10" CornerRadius="8" />

@@ -46,8 +46,6 @@ public sealed class QuizQuestionView : ViewModelBase
 
 public sealed class MainViewModel : ViewModelBase
 {
-    private const string DefaultGeminiModel = "gemini-2.5-flash-lite";
-
     private readonly SessionService _session;
     private readonly GeminiSettingsService _geminiSettings;
 
@@ -105,7 +103,6 @@ public sealed class MainViewModel : ViewModelBase
 
     // Gemini AI
     private string _geminiApiKeyInput = string.Empty;
-    private string _geminiModelInput = DefaultGeminiModel;
     private string _aiPrompt = string.Empty;
     private string _aiReply = "Введіть запитання або перевірте підключення до Gemini API.";
 
@@ -139,9 +136,6 @@ public sealed class MainViewModel : ViewModelBase
     {
         _session = App.Services.GetRequiredService<SessionService>();
         _geminiSettings = App.Services.GetRequiredService<GeminiSettingsService>();
-        _geminiModelInput = string.IsNullOrWhiteSpace(_geminiSettings.ModelName)
-            ? DefaultGeminiModel
-            : _geminiSettings.ModelName;
 
         _session.SessionChanged += OnSessionChanged;
         OnSessionChanged();
@@ -279,7 +273,6 @@ public sealed class MainViewModel : ViewModelBase
     public string ContentImportExportStatus { get => _contentImportExportStatus; set => SetProperty(ref _contentImportExportStatus, value); }
 
     public string GeminiApiKeyInput { get => _geminiApiKeyInput; set => SetProperty(ref _geminiApiKeyInput, value); }
-    public string GeminiModelInput { get => _geminiModelInput; set => SetProperty(ref _geminiModelInput, value); }
     public string AiPrompt { get => _aiPrompt; set => SetProperty(ref _aiPrompt, value); }
     public string AiReply { get => _aiReply; set => SetProperty(ref _aiReply, value); }
 
@@ -507,10 +500,9 @@ public sealed class MainViewModel : ViewModelBase
 
     public void SaveGeminiSettings()
     {
-        _geminiSettings.SaveModelName(GeminiModelInput);
         if (!string.IsNullOrWhiteSpace(GeminiApiKeyInput))
             _geminiSettings.SaveApiKey(GeminiApiKeyInput);
-        StatusMessage = $"Модель збережено ({_geminiSettings.ModelName}). Ключ тримається лише в поточній сесії.";
+        StatusMessage = $"Gemini {_geminiSettings.ModelName}: ключ тримається лише в поточній сесії.";
     }
 
     public void ClearGeminiKey()
